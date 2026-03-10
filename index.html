@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Treysi</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400&display=swap');
+
+        :root {
+            --pink-pastel: #ffdeeb;
+            --pink-dark: #ff85a2;
+            --text-color: #4a4a4a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--pink-pastel);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            color: var(--text-color);
+        }
+
+        /* Efecto de pétalos cayendo (Estilo K-Drama) */
+        .petal {
+            position: absolute;
+            background-color: #ffb7c5;
+            border-radius: 150% 0 150% 0;
+            animation: fall linear infinite;
+            z-index: 0;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2.5rem 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(255, 133, 162, 0.2);
+            max-width: 400px;
+            width: 85%;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            transition: all 0.5s ease;
+            border: 2px solid white;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--pink-dark);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .content {
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            min-height: 120px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            background-color: var(--pink-dark);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(255, 133, 162, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #ff5c81;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 133, 162, 0.4);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .question-box {
+            border-top: 1px solid #ffecf2;
+            padding-top: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Responsive para móviles pequeños */
+        @media (max-height: 600px) {
+            .container { padding: 1.5rem; }
+            h1 { font-size: 2rem; }
+            .content { font-size: 0.9rem; min-height: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Contenedor de pétalos -->
+    <div id="petals-container"></div>
+
+    <div class="container" id="main-card">
+        <div id="step-1">
+            <span class="icon">🏐🌸</span>
+            <h1>Hola, Treysi</h1>
+            <p class="content">He estado pensando mucho en cómo decirte esto... y decidí que las palabras fluyen mejor a través de lo que sé hacer.</p>
+            <button class="btn" onclick="nextStep(2)">Continuar</button>
+        </div>
+
+        <div id="step-2" class="hidden">
+            <span class="icon">🎬✨</span>
+            <p class="content">Como en los <strong>K-dramas</strong> que te gustan, a veces el destino nos separa para enseñarnos algo, y luego nos vuelve a cruzar para darnos una oportunidad de hacerlo bien.</p>
+            <button class="btn" onclick="nextStep(3)">Seguir leyendo</button>
+        </div>
+
+        <div id="step-3" class="hidden">
+            <span class="icon">❤️</span>
+            <p class="content">Sé que tu corazón ha estado cansado. No quiero presionarte ni obligarte a nada. Solo quiero que sepas que aquí tienes a alguien que te valora por quien eres hoy.</p>
+            <button class="btn" onclick="nextStep(4)">Casi terminamos...</button>
+        </div>
+
+        <div id="step-4" class="hidden">
+            <span class="icon">💌</span>
+            <p class="content">Me gustaría saber, con total sinceridad... <strong>¿Crees que en algún lugar de tu corazón todavía existe una intención de escribir una historia nueva conmigo?</strong></p>
+            <div class="question-box">
+                <p style="font-size: 0.85rem; font-style: italic; color: #888; margin-bottom: 15px;">Tómate tu tiempo, no hay prisa. Estaré aquí como siempre, respetando tu espacio.</p>
+                <button class="btn" onclick="reset()">Volver a leer</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generar pétalos de cerezo con variaciones
+        function createPetals() {
+            const container = document.getElementById('petals-container');
+            const petalCount = 40;
+            
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                
+                const startLeft = Math.random() * 100;
+                const size = Math.random() * 10 + 7;
+                const duration = Math.random() * 4 + 3;
+                const delay = Math.random() * 5;
+
+                petal.style.left = startLeft + 'vw';
+                petal.style.width = size + 'px';
+                petal.style.height = (size * 0.8) + 'px';
+                petal.style.animationDuration = duration + 's';
+                petal.style.animationDelay = '-' + delay + 's';
+                
+                container.appendChild(petal);
+            }
+        }
+
+        function nextStep(step) {
+            // Ocultar todos los pasos con transición suave
+            for (let i = 1; i <= 4; i++) {
+                const s = document.getElementById('step-' + i);
+                s.classList.add('hidden');
+                s.style.opacity = 0;
+            }
+            
+            // Mostrar el paso actual
+            const currentStep = document.getElementById('step-' + step);
+            currentStep.classList.remove('hidden');
+            
+            setTimeout(() => {
+                currentStep.style.transition = "opacity 0.6s ease";
+                currentStep.style.opacity = 1;
+            }, 50);
+        }
+
+        function reset() {
+            nextStep(1);
+        }
+
+        // Iniciar efectos al cargar
+        window.onload = createPetals;
+    </script>
+</body>
+</html>
